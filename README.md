@@ -2,24 +2,24 @@
 
 Biblioteca Java para cargar, consultar, validar y gestionar ficheros `.properties`, con resolución alternativa desde variables de entorno y propiedades del sistema, exportación a JSON y enmascaramiento de valores sensibles.
 
-**Artefacto Maven:** `local.jarios:properties-helper:6.1.0`
+**Artefacto Maven:** `local.jarios:properties-helper:6.2.0`
 **Repositorio:** [contratacionmalaga/properties_helper](https://github.com/contratacionmalaga/properties_helper)
 
 ## Información de la versión
 
 | Característica | Configuración |
 |---|---|
-| Versión | **6.1.0** |
+| Versión | **6.2.0** |
 | Tipo de artefacto | Biblioteca Java · JAR |
 | Java de referencia y compilación | **21** |
-| Maven mínimo | **3.9.16** |
-| Maven distribuido mediante Wrapper | **3.9.16** |
+| Maven mínimo | **3.10.0** |
+| Maven distribuido mediante Wrapper | **3.10.3** |
 | Maven Wrapper | **3.3.4** |
-| Parent Maven | `local.jarios:jarios-parent:1.0.15` |
+| Parent Maven | `local.jarios:jarios-parent:3.0.0` |
 | Publicación | GitHub Packages |
 | API principal | `PropertiesManagerService` |
 
-El `pom.xml` y su parent son la referencia para las versiones de dependencias y herramientas de construcción. Los cambios de esta entrega se detallan en las [notas de la versión 6.1.0](docs/releases/6.1.0.md).
+La [versión 6.2.0](docs/releases/6.2.0.md) adopta `jarios-parent:3.0.0` y mantiene Java 21 y la API pública. Jackson Databind se actualiza a 2.23.1.
 
 ## Funcionalidades
 
@@ -43,13 +43,13 @@ Los artefactos alojados en GitHub Packages requieren credenciales con acceso de 
 
 ## Incorporación a un proyecto Maven
 
-Añadir la dependencia al `pom.xml` del proyecto consumidor:
+Con `jarios-parent:3.0.0`, declare la versión de `properties-helper` en la dependencia o en el `dependencyManagement` de la aplicación.
 
 ```xml
 <dependency>
   <groupId>local.jarios</groupId>
   <artifactId>properties-helper</artifactId>
-  <version>6.1.0</version>
+  <version>6.2.0</version>
 </dependency>
 ```
 
@@ -330,14 +330,14 @@ Si existe un mapa cargado válido pero el fichero solicitado no está presente, 
 
 ## Dependencias
 
-Las versiones se gestionan mediante `jarios-parent`.
+Las versiones se heredan de `jarios-parent:3.0.0`, salvo Logback, que se fija en el POM de la biblioteca.
 
 | Dependencia directa | Versión | Ámbito |
 |---|---|---|
 | SLF4J API | 2.0.20 | Compilación y ejecución |
-| Jackson Databind | 2.22.3 | Compilación y ejecución |
+| Jackson Databind | 2.23.1 | Compilación y ejecución |
 | Lombok | 1.18.48 | `provided` |
-| Logback Classic | 1.6.4 | Pruebas |
+| Logback Classic | 1.6.10 | Pruebas |
 | JUnit Jupiter | 6.1.3 | Pruebas |
 | AssertJ Core | 3.27.7 | Pruebas |
 
@@ -366,9 +366,9 @@ En Linux y macOS, utilizar `./mvnw` con los mismos argumentos.
 El empaquetado genera los artefactos en `target/`, incluidos:
 
 ```text
-properties-helper-6.1.0.jar
-properties-helper-6.1.0-sources.jar
-properties-helper-6.1.0-javadoc.jar
+properties-helper-6.2.0.jar
+properties-helper-6.2.0-sources.jar
+properties-helper-6.2.0-javadoc.jar
 ```
 
 ## Calidad y análisis de dependencias
@@ -417,7 +417,7 @@ El análisis de dependencias dispone de ejecución programada y manual. Dependab
 
 El workflow `Release Package` se activa al enviar un tag con formato `v<version>` o mediante ejecución manual indicando el tag.
 
-Para la versión 6.1.0, el tag correspondiente es `v6.1.0`. El workflow comprueba que coincide con la versión declarada en el `pom.xml`.
+Para la versión 6.2.0, el tag correspondiente es `v6.2.0`. El workflow comprueba que coincide con la versión declarada en el `pom.xml`.
 
 El proceso:
 

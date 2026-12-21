@@ -99,11 +99,18 @@ jobs:
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
+        shell: bash
         run: |
-          gh release view "${{ steps.release.outputs.tag }}" >/dev/null 2>&1 || \
-          gh release create "${{ steps.release.outputs.tag }}" \
-            --title "${{ github.event.repository.name }} ${{ steps.release.outputs.version }}" \
-            --notes "Release ${{ github.event.repository.name }} ${{ steps.release.outputs.version }}."
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            notes="docs/releases/$VERSION.md"
+            if [[ -s "$notes" ]]; then
+              gh release create "$TAG" --verify-tag --title "properties-helper $VERSION" --notes-file "$notes"
+            else
+              gh release create "$TAG" --verify-tag --title "properties-helper $VERSION" --generate-notes
+            fi
+          fi
 
       - name: Upload release artifacts
         env:
