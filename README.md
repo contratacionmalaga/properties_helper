@@ -2,24 +2,24 @@
 
 Biblioteca Java para cargar, consultar, validar y gestionar ficheros `.properties`, con resolución alternativa desde variables de entorno y propiedades del sistema, exportación a JSON y enmascaramiento de valores sensibles.
 
-**Artefacto Maven:** `local.jarios:properties-helper:6.2.1`
+**Artefacto Maven:** `local.jarios:properties-helper:6.2.2`
 **Repositorio:** [contratacionmalaga/properties_helper](https://github.com/contratacionmalaga/properties_helper)
 
 ## Información de la versión
 
 | Característica | Configuración |
 |---|---|
-| Versión | **6.2.1** |
+| Versión | **6.2.2** |
 | Tipo de artefacto | Biblioteca Java · JAR |
 | Java de referencia y compilación | **21** |
 | Maven mínimo | **3.10.0** |
 | Maven distribuido mediante Wrapper | **3.10.3** |
 | Maven Wrapper | **3.3.4** |
-| Parent Maven | `local.jarios:jarios-parent:3.0.1` |
+| Parent Maven | `local.jarios:jarios-parent:3.1.0` |
 | Publicación | GitHub Packages |
 | API principal | `PropertiesManagerService` |
 
-La [versión 6.2.1](docs/releases/6.2.1.md) adopta `jarios-parent:3.0.1` y mantiene Java 21 y la API pública. Jackson Databind se mantiene en 2.23.1.
+La [versión 6.2.2](docs/releases/6.2.2.md) adopta `jarios-parent:3.1.0` con Google Java Format 2.0.0. Se mantienen Java 21 y la API pública. Jackson Databind se mantiene en 2.23.1.
 
 ## Funcionalidades
 
@@ -43,13 +43,13 @@ Los artefactos alojados en GitHub Packages requieren credenciales con acceso de 
 
 ## Incorporación a un proyecto Maven
 
-Con `jarios-parent:3.0.1`, declare la versión de `properties-helper` en la dependencia o en el `dependencyManagement` de la aplicación.
+Con `jarios-parent:3.1.0`, declare la versión de `properties-helper` en la dependencia o en el `dependencyManagement` de la aplicación.
 
 ```xml
 <dependency>
   <groupId>local.jarios</groupId>
   <artifactId>properties-helper</artifactId>
-  <version>6.2.1</version>
+  <version>6.2.2</version>
 </dependency>
 ```
 
@@ -330,7 +330,7 @@ Si existe un mapa cargado válido pero el fichero solicitado no está presente, 
 
 ## Dependencias
 
-Las versiones se heredan de `jarios-parent:3.0.1`.
+Las versiones se heredan de `jarios-parent:3.1.0`.
 
 | Dependencia directa | Versión | Ámbito |
 |---|---|---|
@@ -366,9 +366,9 @@ En Linux y macOS, utilizar `./mvnw` con los mismos argumentos.
 El empaquetado genera los artefactos en `target/`, incluidos:
 
 ```text
-properties-helper-6.2.1.jar
-properties-helper-6.2.1-sources.jar
-properties-helper-6.2.1-javadoc.jar
+properties-helper-6.2.2.jar
+properties-helper-6.2.2-sources.jar
+properties-helper-6.2.2-javadoc.jar
 ```
 
 ## Calidad y análisis de dependencias
@@ -417,7 +417,7 @@ El análisis de dependencias dispone de ejecución programada y manual. Dependab
 
 El workflow `Release Package` se activa al enviar un tag con formato `v<version>` o mediante ejecución manual indicando el tag.
 
-Para la versión 6.2.1, el tag correspondiente es `v6.2.1`. El workflow comprueba que coincide con la versión declarada en el `pom.xml`.
+Para la versión 6.2.2, el tag correspondiente es `v6.2.2`. El workflow comprueba que coincide con la versión declarada en el `pom.xml`.
 
 El proceso:
 

@@ -215,9 +215,8 @@ public class PropertiesDemo {
       log.info("Total de archivos cargados: {}", allProps.size());
       allProps
           .keySet()
-          .forEach(
-              fileName ->
-                  log.info("  - {}: {} propiedades", fileName, allProps.get(fileName).size()));
+          .forEach(fileName ->
+              log.info("  - {}: {} propiedades", fileName, allProps.get(fileName).size()));
 
     } catch (PropertiesManagerException ex) {
 

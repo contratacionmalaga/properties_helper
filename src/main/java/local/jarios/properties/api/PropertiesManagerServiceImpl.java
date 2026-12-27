@@ -181,11 +181,10 @@ public class PropertiesManagerServiceImpl implements PropertiesManagerService {
   @Override
   public void printAllProperties() throws PropertiesManagerException {
     validateMap(propertiesMap);
-    propertiesMap.forEach(
-        (k, props) -> {
-          log.debug("Propiedades de '{}':", k);
-          printPropertiesInternal(props);
-        });
+    propertiesMap.forEach((k, props) -> {
+      log.debug("Propiedades de '{}':", k);
+      printPropertiesInternal(props);
+    });
   }
 
   @Override
